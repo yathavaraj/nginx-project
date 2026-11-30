@@ -4,13 +4,17 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
+variables:
+  imageRepository: nginx-app
+
 steps:
+
 - task: Docker@2
   displayName: Build and Push Image
   inputs:
-    containerRegistry: 'acr-service-connection'
-    repository: 'nginx-app'
-    command: 'buildAndPush'
-    Dockerfile: 'Dockerfile'
+    command: buildAndPush
+    containerRegistry: acr-service-connection
+    repository: $(imageRepository)
+    Dockerfile: Dockerfile
     tags: |
       latest
